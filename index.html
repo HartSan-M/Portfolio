@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Bookmark Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+    nav {
+      display: flex;
+      gap: 10px;
+    }
+    nav a {
+      position: relative;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 15px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 5px;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.5s;
+    }
+    nav a:hover::before {
+      left: 100%;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .bookmark {
+      position: sticky;
+      top: 80px;
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+      margin-bottom: 40px;
+      border-left: 5px solid #ff6ec7;
+      box-shadow: 0 0 15px rgba(255,110,199,0.5);
+      border-radius: 0 10px 10px 0;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .project {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    @keyframes move-stars {
+      from { background-position: 0 0; }
+      to { background-position: -10000px 5000px; }
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent url('stardust.png') repeat;
+      animation: move-stars 200s linear infinite;
+      z-index: -1;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill {
+      background: rgba(255,255,255,0.1);
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    .profile-pic {
+      display: block;
+      max-width: 200px;
+      border-radius: 50%;
+      margin: 20px auto;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Galaxy Bookmarks</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <div class="bookmark">About Me</div>
+    <img src="test.jpg" alt="Profile Picture" class="profile-pic">
+    <p>Hello! I'm a creative developer passionate about crafting unique web experiences that shine like stars in the galaxy. I specialize in blending aesthetics and functionality to build memorable digital experiences.</p>
+  </section>
+
+  <section id="projects">
+    <div class="bookmark">Projects</div>
+    <div class="projects">
+      <div class="project">
+        <h2>Project 1</h2>
+        <p>A stunning space-themed landing page built with HTML, CSS, and JavaScript animations.</p>
+      </div>
+      <div class="project">
+        <h2>Project 2</h2>
+        <p>An interactive star map app displaying constellations and celestial data in real time.</p>
+      </div>
+      <div class="project">
+        <h2>Project 3</h2>
+        <p>A personal blog platform with a dark cosmic aesthetic and smooth transitions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="bookmark">Skills</div>
+    <div class="skills-list">
+      <span class="skill">HTML5</span>
+      <span class="skill">CSS3</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">React</span>
+      <span class="skill">Node.js</span>
+      <span class="skill">UI/UX Design</span>
+      <span class="skill">Responsive Design</span>
+      <span class="skill">Animations</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="bookmark">Contact Me</div>
+    <p>Email: yourname@example.com</p>
+    <p>Phone: +123 456 7890</p>
+    <p>Location: Milky Way Galaxy</p>
+    <p>LinkedIn: <a href="https://linkedin.com/in/yourprofile" target="_blank" style="color:#ff6ec7;">linkedin.com/in/yourprofile</a></p>
+    <p>GitHub: <a href="https://github.com/yourusername" target="_blank" style="color:#ff6ec7;">github.com/yourusername</a></p>
+  </section>
+
+  <footer>
+    &copy; 2025 Galaxy Bookmarks Portfolio | Designed among the stars
+  </footer>
+</body>
+</html>
