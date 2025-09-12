@@ -1,177 +1,171 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ms">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galaxy Bookmark Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pemain Video — Google Drive</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
-      color: #fff;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: transparent url('stardust.png') repeat;
-      animation: move-stars 200s linear infinite;
-      z-index: -1;
-    }
-    @keyframes move-stars {
-      from { background-position: 0 0; }
-      to { background-position: -10000px 5000px; }
-    }
-    header {
-      padding: 20px;
-      background: rgba(0,0,0,0.4);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    nav { display: flex; gap: 10px; }
-    nav a {
-      position: relative;
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 15px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 5px;
-      overflow: hidden;
-      transition: background 0.3s;
-    }
-    nav a:hover { background: rgba(255,255,255,0.1); }
-    section { padding: 60px 20px; max-width: 1000px; margin: auto; }
-    .bookmark {
-      position: sticky;
-      top: 80px;
-      background: rgba(0,0,0,0.6);
-      padding: 15px;
-      margin-bottom: 40px;
-      border-left: 5px solid #ff6ec7;
-      box-shadow: 0 0 15px rgba(255,110,199,0.5);
-      border-radius: 0 10px 10px 0;
-    }
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-    }
-    .hero h1 { font-size: 2.5rem; }
-    .typing { color: #ff6ec7; font-weight: bold; font-size: 1.2rem; height: 1.5rem; overflow: hidden; white-space: nowrap; border-right: 3px solid #ff6ec7; animation: typing 4s steps(20) infinite alternate; }
-    @keyframes typing { from { width: 0; } to { width: 100%; } }
-    .scroll-down { margin-top: 30px; font-size: 2rem; animation: bounce 2s infinite; }
-    @keyframes bounce { 0%,100% { transform: translateY(0);} 50% { transform: translateY(10px);} }
-    .timeline { border-left: 3px solid #ff6ec7; padding-left: 20px; }
-    .timeline-item { margin-bottom: 20px; }
-    .achievements, .stats { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-    .achievement, .stat {
-      background: rgba(255,255,255,0.05);
-      padding: 20px;
-      border-radius: 10px;
-      text-align: center;
-      flex: 1 1 200px;
-      box-shadow: 0 0 10px rgba(255,255,255,0.2);
-    }
-    .download-btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 20px;
-      background: #ff6ec7;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 5px;
-      box-shadow: 0 0 10px #ff6ec7;
-      transition: transform 0.3s;
-    }
-    .download-btn:hover { transform: scale(1.1); }
-    footer { text-align: center; padding: 20px; opacity: 0.7; }
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--txt:#e6eef8}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071426 0%,#061222 100%);color:var(--txt);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:960px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));border-radius:12px;padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0 0 10px;font-size:20px}
+    p.help{margin:0 0 14px;color:var(--muted);font-size:13px}
+    .row{display:flex;gap:8px;align-items:center}
+    input[type="text"]{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--txt);outline:none}
+    button{padding:10px 12px;border-radius:8px;border:none;background:var(--accent);color:#042027;font-weight:600;cursor:pointer}
+    .player-wrap{margin-top:14px;border-radius:10px;overflow:hidden;background:#000;min-height:260px;display:flex;align-items:center;justify-content:center;position:relative}
+    video{width:100%;height:100%;max-height:66vh;display:block;background:#000}
+    iframe{width:100%;height:66vh;border:0;display:block}
+    .meta{margin-top:12px;color:var(--muted);font-size:13px}
+    .note{margin-top:10px;color:#f0b; font-size:13px}
+    @media (max-width:640px){h1{font-size:18px}}
   </style>
 </head>
 <body>
-  <header>
-    <h1>Galaxy Bookmarks</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <div class="card">
+    <h1>Pemain Video — Google Drive</h1>
+    <p class="help">Tampal pautan kongsi Google Drive (share link) atau ID fail. Contoh pautan: <code>https://drive.google.com/file/d/FILEID/view?usp=sharing</code></p>
 
-  <section class="hero">
-    <h1>Your Name</h1>
-    <div class="typing">Web Developer | UI Designer | Star Dreamer</div>
-    <div class="scroll-down">⬇</div>
-  </section>
-
-  <section id="about">
-    <div class="bookmark">About Me</div>
-    <img src="test.jpg" alt="Profile Picture" class="profile-pic">
-    <p>Hello! I'm a creative developer passionate about crafting unique web experiences.</p>
-    <a href="resume.pdf" class="download-btn" download>Download Resume</a>
-  </section>
-
-  <section id="experience">
-    <div class="bookmark">Experience</div>
-    <div class="timeline">
-      <div class="timeline-item"><strong>2024 - Present:</strong> Frontend Developer at StarTech</div>
-      <div class="timeline-item"><strong>2022 - 2024:</strong> UI Designer at Galaxy Studios</div>
+    <div class="row">
+      <input id="gdLink" type="text" placeholder="Tampal Google Drive share link atau ID fail di sini" />
+      <button id="loadBtn">Muatkan</button>
+      <button id="exampleBtn" title="contoh">Contoh</button>
     </div>
-  </section>
 
-  <section id="projects">
-    <div class="bookmark">Projects</div>
-    <div class="projects">
-      <div class="project"><h2>Project 1</h2><p>Space-themed landing page with animations.</p></div>
-      <div class="project"><h2>Project 2</h2><p>Interactive star map app.</p></div>
+    <div class="player-wrap" id="playerWrap" aria-live="polite">
+      <!-- video element -->
+      <video id="videoPlayer" controls preload="metadata" style="display:none">
+        <source id="videoSource" src="" type="video/mp4">
+        Pelayar anda tidak menyokong tag video.
+      </video>
+
+      <!-- iframe fallback (Google Drive preview) -->
+      <iframe id="gdIframe" style="display:none" allow="autoplay; fullscreen; encrypted-media" sandbox="allow-same-origin allow-scripts allow-forms allow-presentation"></iframe>
+
+      <!-- message shown before load -->
+      <div id="placeholder" style="padding:20px;color:var(--muted);text-align:center">
+        Tiada video dimuatkan. Tampal pautan Google Drive di atas dan tekan "Muatkan".
+      </div>
     </div>
-  </section>
 
-  <section id="skills">
-    <div class="bookmark">Skills</div>
-    <div class="skills-list">
-      <span class="skill">HTML5</span>
-      <span class="skill">CSS3</span>
-      <span class="skill">JavaScript</span>
-      <span class="skill">React</span>
+    <div class="meta" id="metaText">Status: <span id="statusText">Tiada</span></div>
+    <div class="note">
+      <strong>Nota:</strong> Pastikan fail dikongsi sebagai <em>Anyone with the link</em>. Jika video tak boleh dimainkan terus, gunakan iframe preview atau muat naik ke YouTube/hosting lain.
     </div>
-  </section>
+  </div>
 
-  <section id="achievements">
-    <div class="bookmark">Achievements</div>
-    <div class="achievements">
-      <div class="achievement">🏆 Award 1</div>
-      <div class="achievement">⭐ Featured in Magazine</div>
-    </div>
-  </section>
+  <script>
+    // Utility: extract file ID from common Google Drive link formats
+    function extractFileId(urlOrId) {
+      if (!urlOrId) return null;
+      // If it's likely already an ID (33+ chars alnum - _ -)
+      const maybeId = urlOrId.trim();
+      if (/^[a-zA-Z0-9_-]{10,}$/.test(maybeId) && !maybeId.includes('http')) return maybeId;
 
-  <section id="stats">
-    <div class="bookmark">Stats</div>
-    <div class="stats">
-      <div class="stat"><strong>27</strong><br>Projects Completed</div>
-      <div class="stat"><strong>452</strong><br>Coffees Drunk</div>
-    </div>
-  </section>
+      // Patterns to match
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]+)/,                     // /file/d/FILEID/
+        /id=([a-zA-Z0-9_-]+)/,                             // id=FILEID
+        /\/open\?id=([a-zA-Z0-9_-]+)/,                     // /open?id=FILEID
+        /\/uc\?export=download&id=([a-zA-Z0-9_-]+)/,       // uc?export=download&id=FILEID
+        /\/drive\/folders\/([a-zA-Z0-9_-]+)/               // (folder) - not file, but try
+      ];
+      for (const re of patterns) {
+        const m = maybeId.match(re);
+        if (m && m[1]) return m[1];
+      }
+      // final fallback: try to find longest alnum chunk
+      const fallback = maybeId.match(/[a-zA-Z0-9_-]{20,}/);
+      return fallback ? fallback[0] : null;
+    }
 
-  <section id="contact">
-    <div class="bookmark">Contact Me</div>
-    <p>Email: yourname@example.com</p>
-    <p>LinkedIn: <a href="#">linkedin.com/in/yourprofile</a></p>
-  </section>
+    const videoPlayer = document.getElementById('videoPlayer');
+    const videoSource = document.getElementById('videoSource');
+    const gdIframe = document.getElementById('gdIframe');
+    const placeholder = document.getElementById('placeholder');
+    const statusText = document.getElementById('statusText');
+    const loadBtn = document.getElementById('loadBtn');
+    const exampleBtn = document.getElementById('exampleBtn');
+    const gdLinkInput = document.getElementById('gdLink');
 
-  <footer>
-    &copy; 2025 Galaxy Bookmarks Portfolio
-  </footer>
+    function showStatus(t) { statusText.textContent = t; }
+
+    function loadFromDrive(input) {
+      const id = extractFileId(input);
+      if (!id) {
+        alert('Tidak dapat kenal pasti ID fail. Sila semak pautan.');
+        return;
+      }
+
+      // Build URLs
+      const ucUrl = `https://drive.google.com/uc?export=download&id=${id}`; // may work for <video>
+      const previewUrl = `https://drive.google.com/file/d/${id}/preview`; // use in iframe fallback
+
+      showStatus('Mencuba mainkan melalui <video> tag...');
+      // Reset UI
+      placeholder.style.display = 'none';
+      gdIframe.style.display = 'none';
+      videoPlayer.style.display = 'none';
+      videoPlayer.pause();
+      videoSource.src = ucUrl;
+      videoSource.type = 'video/mp4';
+      videoPlayer.load();
+
+      // Try to play. Some browsers block autoplay; we just prepare the source and let user press play.
+      // Listen for error event — if error, fallback to iframe
+      const onError = () => {
+        console.warn('Video tag gagal. Gunakan iframe preview sebagai fallback.');
+        showStatus('Gagal mainkan dengan <video>. Menyediakan preview iframe sebagai fallback.');
+        videoPlayer.removeEventListener('error', onError);
+        // show iframe fallback
+        gdIframe.src = previewUrl;
+        gdIframe.style.display = 'block';
+      };
+
+      const onLoadedMetadata = () => {
+        console.log('Metadata loaded; <video> can probably play.');
+        showStatus('Sedia dimainkan (gunakan kawalan video) — jika tak berjaya, tukar ke iframe.');
+        videoPlayer.style.display = 'block';
+        videoPlayer.removeEventListener('loadedmetadata', onLoadedMetadata);
+        videoPlayer.removeEventListener('error', onError);
+      };
+
+      videoPlayer.addEventListener('loadedmetadata', onLoadedMetadata);
+      videoPlayer.addEventListener('error', onError);
+
+      // small timeout to handle some drive responses — if not loaded, show iframe after a while
+      setTimeout(() => {
+        if (videoPlayer.readyState === 0) {
+          // no progress — show iframe as fallback
+          console.log('No readyState progression, gunakan iframe.');
+          if (!gdIframe.src) {
+            gdIframe.src = previewUrl;
+            gdIframe.style.display = 'block';
+            showStatus('Menggunakan iframe preview sebagai fallback.');
+          }
+        }
+      }, 1600);
+    }
+
+    loadBtn.addEventListener('click', () => {
+      const val = gdLinkInput.value.trim();
+      if (!val) { alert('Sila tampal pautan Google Drive atau ID fail dulu.'); return; }
+      loadFromDrive(val);
+    });
+
+    exampleBtn.addEventListener('click', () => {
+      // perhatikan: ini hanya contoh format (ID rekaan). Gantikan dengan ID sebenar anda.
+      gdLinkInput.value = 'https://drive.google.com/file/d/1a2B3cD4eF5GhI6JK7LmNOPq8R9_stuv/view?usp=sharing';
+    });
+
+    // optional: allow pressing Enter in input to load
+    gdLinkInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loadBtn.click();
+    });
+
+    // Accessibility: announce instructions
+    gdLinkInput.setAttribute('aria-label', 'Tampal pautan Google Drive di sini');
+    loadBtn.setAttribute('aria-label', 'Muatkan video dari Google Drive');
+  </script>
 </body>
 </html>
